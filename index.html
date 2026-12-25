@@ -20,6 +20,8 @@
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"><i></i></div>
+
 <header class="site-head">
   <div class="wrap bar">
     <a class="brand" href="#top">
@@ -41,6 +43,8 @@
 
   <!-- ============ hero ============ -->
   <section class="hero wrap">
+    <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-grid">
       <div>
         <div class="identity">
@@ -53,7 +57,7 @@
           </figure>
           <div class="identity-text">
             <p class="eyebrow"><span class="dot"></span> Cairo, Egypt · open to AI roles</p>
-            <h1>Ahmed<br>Abohadeed</h1>
+            <h1><span class="ln"><span>Ahmed</span></span><span class="ln"><span>Abohadeed</span></span></h1>
             <p class="role">AI Engineer</p>
           </div>
         </div>
@@ -96,16 +100,16 @@
     </div>
 
     <ul class="stats reveal">
-      <li><b>36.1%</b><span>WER · small model</span></li>
-      <li><b>0.798</b><span>recall@1 · retrieval</span></li>
-      <li><b>5.97M</b><span>rows · DuckDB ELT</span></li>
-      <li><b>15 s</b><span>17 s clip · subtitled</span></li>
+      <li><b data-count="36.1" data-suffix="%">36.1%</b><span>WER · small model</span></li>
+      <li><b data-count="0.798" data-suffix="">0.798</b><span>recall@1 · retrieval</span></li>
+      <li><b data-count="5.97" data-suffix="M">5.97M</b><span>rows · DuckDB ELT</span></li>
+      <li><b data-count="15" data-suffix=" s">15 s</b><span>17 s clip · subtitled</span></li>
     </ul>
   </section>
 
   <!-- ============ work ============ -->
   <section id="work" class="section wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="num">01</span>
       <h2>Selected work</h2>
       <span class="aside">four projects, all public</span>
@@ -156,29 +160,33 @@
             <title id="d1t">Call pipeline: audio in, voice activity detection, faster-whisper ASR, Arabic NLP, facts and interpretations, FastAPI and dashboard.</title>
             <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3a424d"/></marker></defs>
 
-            <rect x="0" y="0" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <rect x="0" y="0" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/><rect class="pglow" x="0" y="0" width="380" height="58" rx="7" style="--i:0"/>
             <text x="13" y="24" class="lbl" fill="#f3f5f7" font-size="13">input · call recording</text>
             <text x="13" y="42" class="lbl" fill="#8b939f" font-size="10.5">WAV · MP3 · M4A · FLAC</text>
             <line x1="190" y1="58" x2="190" y2="72" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+            <line class="pipe-pulse" x1="190" y1="58" x2="190" y2="72" style="--i:0"/>
 
-            <rect x="0" y="74" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <rect x="0" y="74" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/><rect class="pglow" x="0" y="74" width="380" height="58" rx="7" style="--i:1"/>
             <text x="13" y="98" class="lbl" fill="#f3f5f7" font-size="13">decode + voice activity detection</text>
             <text x="13" y="116" class="lbl" fill="#8b939f" font-size="10.5">16 kHz mono · energy VAD, numpy only</text>
             <line x1="190" y1="132" x2="190" y2="146" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+            <line class="pipe-pulse" x1="190" y1="132" x2="190" y2="146" style="--i:1"/>
 
-            <rect x="0" y="148" width="380" height="58" rx="7" fill="#11170f" stroke="#d7ff3f" stroke-opacity=".55"/>
+            <rect x="0" y="148" width="380" height="58" rx="7" fill="#11170f" stroke="#d7ff3f" stroke-opacity=".55"/><rect class="pglow" x="0" y="148" width="380" height="58" rx="7" style="--i:2"/>
             <text x="13" y="172" class="lbl" fill="#f3f5f7" font-size="13">ASR · faster-whisper</text>
             <text x="13" y="190" class="lbl" fill="#8b939f" font-size="10.5">timestamped · small · int8</text>
             <text x="367" y="172" class="lbl" fill="#d7ff3f" font-size="11" text-anchor="end">36.1% WER</text>
             <text x="367" y="190" class="lbl" fill="#9fbf2a" font-size="10" text-anchor="end">0.25 RTF</text>
             <line x1="190" y1="206" x2="190" y2="220" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+            <line class="pipe-pulse" x1="190" y1="206" x2="190" y2="220" style="--i:2"/>
 
-            <rect x="0" y="222" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <rect x="0" y="222" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/><rect class="pglow" x="0" y="222" width="380" height="58" rx="7" style="--i:3"/>
             <text x="13" y="246" class="lbl" fill="#f3f5f7" font-size="13">Arabic NLP</text>
             <text x="13" y="264" class="lbl" fill="#8b939f" font-size="10.5">sentiment · intent · topics · compliance</text>
             <line x1="190" y1="280" x2="190" y2="294" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+            <line class="pipe-pulse" x1="190" y1="280" x2="190" y2="294" style="--i:3"/>
 
-            <rect x="0" y="296" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <rect x="0" y="296" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/><rect class="pglow" x="0" y="296" width="380" height="58" rx="7" style="--i:4"/>
             <text x="13" y="320" class="lbl" fill="#f3f5f7" font-size="13">facts ⊕ interpretations</text>
             <text x="13" y="338" class="lbl" fill="#8b939f" font-size="10.5">FastAPI jobs → Streamlit dashboard</text>
           </svg>
@@ -448,7 +456,7 @@
 
   <!-- ============ more work ============ -->
   <section id="more" class="section wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="num">02</span>
       <h2>More work</h2>
       <span class="aside">all public on GitHub</span>
@@ -495,7 +503,7 @@
 
   <!-- ============ experience ============ -->
   <section id="experience" class="section wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="num">03</span>
       <h2>Experience</h2>
       <span class="aside">2023 – 2026</span>
@@ -538,7 +546,7 @@
 
   <!-- ============ education / skills ============ -->
   <section id="education" class="section wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="num">04</span>
       <h2>Education and tools</h2>
     </div>
@@ -588,30 +596,6 @@
   </span>
 </footer>
 
-<script>
-  document.documentElement.classList.remove('no-js');
-  (function () {
-    var items = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      items.forEach(function (el) { el.classList.add('is-in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el, i) {
-      el.style.setProperty('--d', Math.min(i * 60, 180) + 'ms');
-      io.observe(el);
-    });
-    setTimeout(function () {
-      items.forEach(function (el) { el.classList.add('is-in'); });
-    }, 8000);
-  })();
-</script>
+<script src="motion.js"></script>
 </body>
 </html>
