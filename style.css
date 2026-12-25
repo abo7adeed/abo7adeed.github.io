@@ -479,6 +479,7 @@ svg { max-width: 100%; }
 @media (max-width: 639px) {
   .sec-head { flex-wrap: wrap; }
   .sec-head .aside { display: none; }
+
 }
 
 /* ---------- projects ---------- */
@@ -958,3 +959,19 @@ td.best { color: var(--accent); }
 }
 
 .back-link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- narrow screens: card header ---------- */
+
+@media (max-width: 639px) {
+  /* number and repo chip share the top row, the title sits directly under them */
+  .proj-top {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px 10px;
+  }
+  .proj-idx { grid-area: 1 / 1; padding-top: 0; }
+  .proj-repo { grid-area: 1 / 3; justify-self: end; }
+  .proj h3 { grid-area: 2 / 1 / 3 / -1; }
+  .proj-stack { margin-top: 12px; }
+}
