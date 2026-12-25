@@ -70,7 +70,7 @@ a:focus-visible {
 
 /* header */
 
-header { padding-top: 40px; }
+header.wrap { padding-top: 40px; }
 
 .topbar {
   display: flex;
@@ -125,7 +125,7 @@ h1 {
 
 /* sections */
 
-main { padding-top: 96px; }
+main.wrap { padding-top: 96px; }
 
 section { margin-bottom: 72px; }
 
@@ -264,7 +264,7 @@ section { margin-bottom: 72px; }
 
 /* footer */
 
-footer {
+footer.wrap {
   padding: 28px 24px 56px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -279,21 +279,19 @@ footer p { margin: 0; }
 
   .wrap { padding: 0 20px; }
 
-  header { padding-top: 24px; }
+  header.wrap { padding-top: 24px; }
 
   .topbar { flex-wrap: wrap; gap: 8px; }
 
   h1 { margin-top: 40px; max-width: none; }
 
-  main { padding-top: 56px; }
+  main.wrap { padding-top: 56px; }
 
   section { margin-bottom: 56px; }
 
   .sep { display: none; }
 
   .links { gap: 8px 14px; }
-
-  main { padding-top: 64px; }
 
   .compact li { grid-template-columns: 1fr; gap: 2px; }
 
