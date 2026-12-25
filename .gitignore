@@ -1,0 +1,5 @@
+.deploy/
+shot-*.png
+og-src.html
+cv/cv-src.html
+.DS_Store

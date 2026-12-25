@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Abohadeed — AI engineer, Arabic speech and language systems</title>
+<meta name="description" content="AI engineer in Cairo. I build Arabic speech and language systems: transcription pipelines, speaker-aware call analytics, and evaluation harnesses that report real numbers.">
+<meta property="og:title" content="Ahmed Abohadeed — AI engineer">
+<meta property="og:description" content="Arabic speech and language systems: transcription pipelines, call analytics, and evaluation harnesses that report real numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abo7adeed.github.io/">
+<meta property="og:image" content="https://abo7adeed.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <div class="topbar">
+    <span class="mono">ahmed abohadeed</span>
+    <nav class="mono">
+      <a href="#work">work</a>
+      <a href="#experience">experience</a>
+      <a href="cv/Ahmed-Abohadeed-CV.pdf">cv</a>
+    </nav>
+  </div>
+
+  <h1>I build Arabic speech and language systems.</h1>
+
+  <p class="lede">
+    AI engineer in Cairo. I take messy Arabic audio and turn it into something a team can act on:
+    transcripts with timings, speaker-aware call analytics, and evaluation harnesses that report
+    what was actually measured.
+  </p>
+
+  <p class="links">
+    <a href="mailto:ahmedabohadeed58@gmail.com">ahmedabohadeed58@gmail.com</a>
+    <span class="sep">·</span>
+    <a href="https://github.com/abo7adeed">GitHub</a>
+    <span class="sep">·</span>
+    <a href="https://linkedin.com/in/abo7adeed">LinkedIn</a>
+    <span class="sep">·</span>
+    <a href="cv/Ahmed-Abohadeed-CV.pdf">Download CV (PDF)</a>
+  </p>
+</header>
+
+<main class="wrap">
+
+  <section id="work">
+    <h2 class="label"><span class="num">01</span> Selected work</h2>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Arabic Call Intelligence Platform</h3>
+        <p class="meta mono">2026 · Python, faster-whisper, FastAPI, Streamlit</p>
+      </div>
+      <p>
+        Customer service calls in Egyptian Arabic get recorded and almost never analysed, so nobody
+        knows what people actually complain about. This pipeline takes a call recording in WAV, MP3,
+        M4A or FLAC, normalises it to 16 kHz mono, cuts the silence with voice activity detection,
+        and transcribes it with timestamped segments. On top of the transcript it pulls out sentiment,
+        intent, topics, complaint signals, agent behaviour and possible compliance flags, and keeps
+        the measured facts in one block and the model's interpretations in another. A FastAPI service
+        runs the jobs; a Streamlit dashboard shows the transcript, the charts and the report.
+      </p>
+      <p class="numbers">
+        <span class="mono">small</span> 36.1% WER · 0.25 real-time factor
+        <span class="mono">base</span> 51.9% · 0.09
+        <span class="mono">tiny</span> 69.4% · 0.05
+      </p>
+      <p class="note">
+        Measured on an 88.7 s Egyptian Arabic sample (synthetic speech, 111 reference words, CPU int8),
+        with 65 automated tests passing. Speaker diarization is written against pyannote.audio but has
+        not been run without a Hugging Face token, so the pipeline reports no speaker labels rather
+        than inventing them.
+      </p>
+      <p class="project-links">
+        <a href="https://github.com/abo7adeed/arabic-call-intelligence">Repository</a>
+      </p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Arabic Subtitle Pipeline</h3>
+        <p class="meta mono">2026 · Python, faster-whisper, FFmpeg</p>
+      </div>
+      <p>
+        A video with Arabic speech goes in, a synced subtitle file comes out, and the subtitles are
+        burned into the picture. Segments are split into readable lines (at most 42 characters, 9 words
+        and 7 seconds), and an optional English subtitle keeps identical timings for bilingual delivery.
+        Runs on a laptop CPU, no GPU. A 16 second clip goes through the whole pipeline, both subtitle
+        files and the burned video included, in about 13 seconds.
+      </p>
+      <p class="project-links">
+        <a href="https://github.com/abo7adeed/arabic-subtitles">Repository</a>
+        <span class="sep">·</span>
+        <span class="mono muted">MIT</span>
+      </p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Arabic TTS Evaluation</h3>
+        <p class="meta mono">2026 · Python, faster-whisper, WER / CER</p>
+      </div>
+      <p>
+        Twenty Egyptian Arabic sentences, synthesised by each text-to-speech option, transcribed back
+        with an Egyptian-tuned Whisper, normalised for spelling, and scored with word and character
+        error rates. It answers a practical question: which Arabic voice is easiest for a machine to
+        understand, which is not the same as which sounds best to a person.
+      </p>
+      <p class="numbers">
+        <span class="mono">Piper ar_JO</span> 12.9% WER · 3.3% CER
+        <span class="mono">Edge ar-EG</span> 26.3% WER · 8.1% CER
+      </p>
+      <p class="note">
+        Twenty sentences scored by a small judge is a signal, not a benchmark, and the write-up says so
+        before it shows a number.
+      </p>
+      <p class="project-links">
+        <a href="tts-eval.html">How it works and what the numbers mean</a>
+        <span class="sep">·</span>
+        <span class="mono muted">code not public yet</span>
+      </p>
+    </article>
+  </section>
+
+  <section id="more">
+    <h2 class="label"><span class="num">02</span> More work</h2>
+    <ul class="compact">
+      <li>
+        <a href="https://github.com/abo7adeed/Omerta.ai">Omerta.ai</a>
+        <span>Agentic financial-crime investigation platform: LangGraph sub-agents resolving cases against a double-entry banking ledger.</span>
+      </li>
+      <li>
+        <a href="https://github.com/abo7adeed/The-Relay">The Relay</a>
+        <span>Safety-first RAG research assistant that verifies draft answers against retrieved evidence and refuses when evidence is missing. 109 automated tests.</span>
+      </li>
+      <li>
+        <a href="https://github.com/abo7adeed/Driver-Monitoring-System">Driver Monitoring System</a>
+        <span>Valeo-sponsored graduation project: CNN eye-state detection and head-direction tracking, ported to C++ and deployed on a Raspberry Pi 4.</span>
+      </li>
+      <li>
+        <a href="https://github.com/abo7adeed/AI-ERP-Sales-Agent">AI-ERP Sales Agent</a>
+        <span>Telegram sales bot with RAG over a product catalogue and a live Odoo 17 connection for stock checks and quotations.</span>
+      </li>
+      <li>
+        <a href="https://github.com/abo7adeed/taxi-pipeline-lab">Taxi Pipeline Lab</a>
+        <span>Incremental ELT over 5.97M NYC taxi trips in DuckDB: reruns change nothing, a corrected re-delivery updates rows in place.</span>
+      </li>
+      <li>
+        <a href="https://github.com/abo7adeed/energy-forecasting">Energy Forecasting</a>
+        <span>LightGBM day-ahead solar, wind and load forecasts on German open grid data, with rolling-origin backtests against the naive baselines.</span>
+      </li>
+      <li>
+        <a href="https://github.com/abo7adeed/MULTI-AGENT-CODING-TASK-SYSTEM">Multi-Agent Coding Task System</a>
+        <span>Builds a dependency graph of tasks, runs coding agents in isolated git worktrees, and merges only after the real test suite passes.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2 class="label"><span class="num">03</span> Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>AI Engineer Intern, Fixed Misr (FEDIS)</h3>
+        <p class="meta mono">10/2026 – 12/2026 · Egypt</p>
+      </div>
+      <p>Built Omerta.ai into a working financial-crime investigation platform: LangGraph agent workflows, RAG and MCP tools, FastAPI services over PostgreSQL and Neo4j, and an LLM-as-judge evaluation harness for the investigation reports.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Agentic AI Intern, National Telecommunication Institute (NTI)</h3>
+        <p class="meta mono">07/2026 – 10/2026 · Egypt</p>
+      </div>
+      <p>Built autonomous agents with LangChain and LangGraph, workflow automations with n8n, and RAG applications over vector databases, with guardrails against prompt injection.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>AI &amp; Software Engineer, Top Businesses</h3>
+        <p class="meta mono">03/2026 – 06/2026 · Egypt</p>
+      </div>
+      <p>Built a bilingual Arabic and English sales assistant (Python, FastAPI, LLMs) with a RAG pipeline over real product data, wired into Odoo ERP over XML-RPC for stock lookups, customer records and quotations.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Mentorship Program Participant, Valeo</h3>
+        <p class="meta mono">07/2023 – 08/2024</p>
+      </div>
+      <p>Graduation project sponsored by Valeo: a driver monitoring system in computer vision and deep learning, from CNN training to a real-time pipeline on a Raspberry Pi 4 with an in-car alerting interface.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="label"><span class="num">04</span> Education and tools</h2>
+    <p>
+      B.Sc., Faculty of Computers and Artificial Intelligence, Benha University, Artificial Intelligence
+      major, 2020 – 2024.
+    </p>
+    <dl class="skills">
+      <dt>Speech and Arabic NLP</dt>
+      <dd>faster-whisper, voice activity detection, Arabic text normalisation, WER and CER evaluation, pyannote diarization interface</dd>
+      <dt>LLM systems</dt>
+      <dd>LangGraph, LangChain, RAG, MCP, tool calling, LLM-as-judge evaluation, prompt-injection guardrails</dd>
+      <dt>Backend</dt>
+      <dd>Python, FastAPI, Pydantic, Streamlit, PostgreSQL, SQLite, Docker, REST APIs</dd>
+      <dt>Data and tools</dt>
+      <dd>SQL, DuckDB, pandas, Power BI, Git, GitHub Actions, FFmpeg, Linux</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2 class="label"><span class="num">05</span> Contact</h2>
+    <p>
+      Open to AI engineering roles and Arabic speech or NLP work. The fastest way to reach me is email.
+    </p>
+    <p class="links">
+      <a href="mailto:ahmedabohadeed58@gmail.com">ahmedabohadeed58@gmail.com</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/abo7adeed">github.com/abo7adeed</a>
+      <span class="sep">·</span>
+      <a href="https://linkedin.com/in/abo7adeed">linkedin.com/in/abo7adeed</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="mono">Cairo, Egypt · last updated December 2026</p>
+</footer>
+
+</body>
+</html>

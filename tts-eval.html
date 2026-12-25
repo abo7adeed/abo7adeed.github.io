@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic TTS evaluation — Ahmed Abohadeed</title>
+<meta name="description" content="A round-trip test of Arabic text-to-speech voices: synthesise, transcribe back with an Egyptian-tuned Whisper, score with WER and CER.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .article { max-width: 40rem; }
+  .article h1 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); max-width: 26ch; }
+  .article h2 {
+    margin: 44px 0 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .article p, .article li { font-size: 1rem; }
+  .article ul { padding-left: 1.1rem; }
+  .article li { margin-bottom: 8px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 8px;
+    font-size: .93rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  td.num { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .back { margin-top: 56px; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="topbar">
+    <span class="mono"><a href="index.html" style="text-decoration:none;color:inherit">ahmed abohadeed</a></span>
+    <nav class="mono"><a href="index.html">back to site</a></nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <h1>Which Arabic voice is easiest for a machine to hear?</h1>
+
+  <p class="lede">
+    A round-trip test of Arabic text-to-speech options. Twenty Egyptian Arabic sentences go out through
+    each voice, come back through an Egyptian-tuned Whisper, and get scored on word and character error
+    rates.
+  </p>
+
+  <h2>Why round-trip</h2>
+  <p>
+    Listening tests tell you which voice sounds pleasant. They do not tell you which voice a speech
+    model can actually read, and that is the number that matters if the audio is going to be
+    transcribed, indexed or checked by a machine later. So each sentence is synthesised, transcribed
+    back, normalised for spelling differences (alef forms, taa marbuta, diacritics), and compared with
+    the sentence that went in.
+  </p>
+
+  <h2>Method</h2>
+  <ul>
+    <li>20 Egyptian Arabic sentences, written for this test, covering everyday customer-service phrasing.</li>
+    <li>Each voice synthesises all 20 sentences to audio.</li>
+    <li>An Egyptian-tuned faster-whisper model transcribes the audio on a single CPU core.</li>
+    <li>Both sides are normalised with the same rules, then scored: corpus WER, corpus CER, and the share of sentences that came back with no word errors.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <table>
+    <thead>
+      <tr><th>Voice</th><th>Dialect</th><th>WER</th><th>CER</th><th>Clean sentences</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Piper ar_JO-kareem</td><td>Jordanian</td><td class="num">12.9%</td><td class="num">3.3%</td><td class="num">60%</td></tr>
+      <tr><td>Edge ar-EG-SalmaNeural</td><td>Egyptian</td><td class="num">26.3%</td><td class="num">8.1%</td><td class="num">30%</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    Read the transcripts and the reason is visible: the Edge voice speaks faster and runs words
+    together (one sentence's "سبت الشغل" came back as "ستشغل"), while the Piper voice articulates each
+    word. A round-trip test rewards clarity of articulation, so this measures how easy a voice is to
+    transcribe, not how natural it sounds in a phone call.
+  </p>
+
+  <h2>What these numbers do not say</h2>
+  <p>
+    The judge is a Whisper model with its own error rate on Egyptian Arabic, so every figure above is
+    inflated by the judge's mistakes, and a different judge moves all of them. Twenty sentences is
+    enough to see a gap between two voices and not enough to call it a benchmark. The scores also move
+    with the normalisation rules, which is why both sides go through the same ones.
+  </p>
+  <p>
+    The honest use of this harness is comparison: run the voices you are considering, on sentences from
+    your own domain, and look at the gap between them rather than at the absolute percentage.
+  </p>
+
+  <h2>What I would add next</h2>
+  <ul>
+    <li>A larger sentence set, weighted towards the phrasing the deployment will actually hear.</li>
+    <li>A second judge and a human rating of the same clips, so the round-trip score can be checked against a person's judgement.</li>
+    <li>Real human recordings of the same sentences, to establish the floor: how much of the error rate is the judge and how much is the voice.</li>
+  </ul>
+
+  <h2>Licences, because they decide what you can ship</h2>
+  <p>
+    Of the options tested here, the open Egyptian model (NAMAA, MIT) is the only one that places no
+    restriction on commercial use. The Meta MSA baseline and the Cairene VoxCPM2 model are
+    non-commercial. The Edge voices are Microsoft's, and the Piper voice's training-data licence is not
+    stated. That matters more than a two-point WER difference when the audio is going into a product.
+  </p>
+
+  <p class="back"><a href="index.html">← Back to the site</a></p>
+</main>
+
+<footer class="wrap">
+  <p class="mono">Cairo, Egypt · December 2026</p>
+</footer>
+
+</body>
+</html>
