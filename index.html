@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmed Abohadeed — AI engineer, Arabic speech and language systems</title>
-<meta name="description" content="AI engineer in Cairo. I build Arabic speech and language systems: transcription pipelines, speaker-aware call analytics, and evaluation harnesses that report real numbers.">
-<meta property="og:title" content="Ahmed Abohadeed — AI engineer">
-<meta property="og:description" content="Arabic speech and language systems: transcription pipelines, call analytics, and evaluation harnesses that report real numbers.">
+<title>Ahmed Abohadeed · AI engineer, Arabic speech and language systems</title>
+<meta name="description" content="AI engineer in Cairo. Arabic speech and language systems: transcription pipelines, call analytics, retrieval and evaluation harnesses that publish what was actually measured.">
+<meta name="theme-color" content="#08090b">
+<meta property="og:title" content="Ahmed Abohadeed · AI engineer">
+<meta property="og:description" content="Arabic speech and language systems, built to be measured: transcription, call analytics, retrieval and evaluation harnesses.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abo7adeed.github.io/">
 <meta property="og:image" content="https://abo7adeed.github.io/og.png">
@@ -14,228 +15,591 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="wrap">
-  <div class="topbar">
-    <span class="mono">ahmed abohadeed</span>
-    <nav class="mono">
-      <a href="#work">work</a>
-      <a href="#experience">experience</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark">AA</span>
+      ahmed abohadeed
+      <span class="sep hide-sm">/</span>
+      <span class="hide-sm" style="color:#8b939f">ai engineer</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="#work">work</a>
+      <a class="hide-sm" href="#experience">experience</a>
       <a href="cv/Ahmed-Abohadeed-CV.pdf">cv</a>
+      <a class="nav-cv" href="#contact">contact</a>
     </nav>
   </div>
-
-  <h1>I build Arabic speech and language systems.</h1>
-
-  <p class="lede">
-    AI engineer in Cairo. I take messy Arabic audio and turn it into something a team can act on:
-    transcripts with timings, speaker-aware call analytics, and evaluation harnesses that report
-    what was actually measured.
-  </p>
-
-  <p class="links">
-    <a href="mailto:ahmedabohadeed58@gmail.com">ahmedabohadeed58@gmail.com</a>
-    <span class="sep">·</span>
-    <a href="https://github.com/abo7adeed">GitHub</a>
-    <span class="sep">·</span>
-    <a href="https://linkedin.com/in/abo7adeed">LinkedIn</a>
-    <span class="sep">·</span>
-    <a href="cv/Ahmed-Abohadeed-CV.pdf">Download CV (PDF)</a>
-  </p>
 </header>
 
-<main class="wrap">
+<main id="top">
 
-  <section id="work">
-    <h2 class="label"><span class="num">01</span> Selected work</h2>
-
-    <article class="project">
-      <div class="project-head">
-        <h3>Arabic Call Intelligence Platform</h3>
-        <p class="meta mono">2026 · Python, faster-whisper, FastAPI, Streamlit</p>
+  <!-- ============ hero ============ -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Cairo, Egypt · available for AI roles</p>
+        <h1>Arabic speech systems that ship with <span class="hl">their numbers.</span></h1>
+        <p class="lede">
+          I build transcription pipelines, call analytics and evaluation harnesses for Arabic audio,
+          then publish what the measurements actually say, including the parts that are still missing.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:ahmedabohadeed58@gmail.com">
+            Email me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="cv/Ahmed-Abohadeed-CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+            CV (PDF)
+          </a>
+        </div>
+        <p class="hero-meta">
+          <a href="https://github.com/abo7adeed">github.com/abo7adeed</a>
+          <a href="https://linkedin.com/in/abo7adeed">linkedin.com/in/abo7adeed</a>
+        </p>
       </div>
-      <p>
-        Customer service calls in Egyptian Arabic get recorded and almost never analysed, so nobody
-        knows what people actually complain about. This pipeline takes a call recording in WAV, MP3,
-        M4A or FLAC, normalises it to 16 kHz mono, cuts the silence with voice activity detection,
-        and transcribes it with timestamped segments. On top of the transcript it pulls out sentiment,
-        intent, topics, complaint signals, agent behaviour and possible compliance flags, and keeps
-        the measured facts in one block and the model's interpretations in another. A FastAPI service
-        runs the jobs; a Streamlit dashboard shows the transcript, the charts and the report.
-      </p>
-      <p class="numbers">
-        <span class="mono">small</span> 36.1% WER · 0.25 real-time factor
-        <span class="mono">base</span> 51.9% · 0.09
-        <span class="mono">tiny</span> 69.4% · 0.05
-      </p>
-      <p class="note">
-        Measured on an 88.7 s Egyptian Arabic sample (synthetic speech, 111 reference words, CPU int8),
-        with 65 automated tests passing. Speaker diarization is written against pyannote.audio but has
-        not been run without a Hugging Face token, so the pipeline reports no speaker labels rather
-        than inventing them.
-      </p>
-      <p class="project-links">
-        <a href="https://github.com/abo7adeed/arabic-call-intelligence">Repository</a>
-      </p>
-    </article>
 
-    <article class="project">
-      <div class="project-head">
-        <h3>Arabic Subtitle Pipeline</h3>
-        <p class="meta mono">2026 · Python, faster-whisper, FFmpeg</p>
-      </div>
-      <p>
-        A video with Arabic speech goes in, a synced subtitle file comes out, and the subtitles are
-        burned into the picture. Segments are split into readable lines (at most 42 characters, 9 words
-        and 7 seconds), and an optional English subtitle keeps identical timings for bilingual delivery.
-        Runs on a laptop CPU, no GPU. A 16 second clip goes through the whole pipeline, both subtitle
-        files and the burned video included, in about 13 seconds.
-      </p>
-      <p class="project-links">
-        <a href="https://github.com/abo7adeed/arabic-subtitles">Repository</a>
-        <span class="sep">·</span>
-        <span class="mono muted">MIT</span>
-      </p>
-    </article>
+      <aside class="spec" aria-label="Measured numbers from the call pipeline">
+        <div class="spec-head">
+          <span class="file">sample_call_egyptian.wav</span>
+          <span class="live"><span class="dot" style="width:5px;height:5px;box-shadow:none"></span> measured</span>
+        </div>
+        <div class="wave" aria-hidden="true">
+          <svg viewBox="0 0 560 84" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="38.5" width="3" height="7.1" rx="1.5" fill="#3d4650"/><rect x="6" y="37.2" width="3" height="9.6" rx="1.5" fill="#3d4650"/><rect x="12" y="33.5" width="3" height="17.0" rx="1.5" fill="#3d4650"/><rect x="18" y="34.8" width="3" height="14.5" rx="1.5" fill="#3d4650"/><rect x="24" y="30.4" width="3" height="23.1" rx="1.5" fill="#3d4650"/><rect x="30" y="30.2" width="3" height="23.7" rx="1.5" fill="#3d4650"/><rect x="36" y="31.5" width="3" height="21.0" rx="1.5" fill="#3d4650"/><rect x="42" y="26.9" width="3" height="30.2" rx="1.5" fill="#3d4650"/><rect x="48" y="30.6" width="3" height="22.7" rx="1.5" fill="#3d4650"/><rect x="54" y="27.0" width="3" height="30.1" rx="1.5" fill="#3d4650"/><rect x="60" y="30.5" width="3" height="22.9" rx="1.5" fill="#3d4650"/><rect x="66" y="30.9" width="3" height="22.2" rx="1.5" fill="#3d4650"/><rect x="72" y="29.2" width="3" height="25.6" rx="1.5" fill="#3d4650"/><rect x="78" y="27.8" width="3" height="28.5" rx="1.5" fill="#3d4650"/><rect x="84" y="33.2" width="3" height="17.6" rx="1.5" fill="#3d4650"/><rect x="90" y="30.5" width="3" height="22.9" rx="1.5" fill="#3d4650"/><rect x="96" y="24.8" width="3" height="34.3" rx="1.5" fill="#3d4650"/><rect x="102" y="19.1" width="3" height="45.8" rx="1.5" fill="#3d4650"/><rect x="108" y="21.0" width="3" height="41.9" rx="1.5" fill="#3d4650"/><rect x="114" y="21.7" width="3" height="40.6" rx="1.5" fill="#3d4650"/><rect x="120" y="13.1" width="3" height="57.8" rx="1.5" fill="#3d4650"/><rect x="126" y="24.9" width="3" height="34.1" rx="1.5" fill="#3d4650"/><rect x="132" y="14.1" width="3" height="55.9" rx="1.5" fill="#3d4650"/><rect x="138" y="22.2" width="3" height="39.5" rx="1.5" fill="#3d4650"/><rect x="144" y="25.0" width="3" height="33.9" rx="1.5" fill="#3d4650"/><rect x="150" y="26.6" width="3" height="30.7" rx="1.5" fill="#3d4650"/><rect x="156" y="26.3" width="3" height="31.5" rx="1.5" fill="#3d4650"/><rect x="162" y="23.8" width="3" height="36.5" rx="1.5" fill="#3d4650"/><rect x="168" y="29.4" width="3" height="25.2" rx="1.5" fill="#3d4650"/><rect x="174" y="22.9" width="3" height="38.3" rx="1.5" fill="#3d4650"/><rect x="180" y="19.4" width="3" height="45.2" rx="1.5" fill="#3d4650"/><rect x="186" y="20.5" width="3" height="43.0" rx="1.5" fill="#3d4650"/><rect x="192" y="16.1" width="3" height="51.7" rx="1.5" fill="#3d4650"/><rect x="198" y="22.2" width="3" height="39.6" rx="1.5" fill="#3d4650"/><rect x="204" y="21.6" width="3" height="40.7" rx="1.5" fill="#3d4650"/><rect x="210" y="19.2" width="3" height="45.6" rx="1.5" fill="#3d4650"/><rect x="216" y="12.2" width="3" height="59.6" rx="1.5" fill="#3d4650"/><rect x="222" y="17.3" width="3" height="49.5" rx="1.5" fill="#3d4650"/><rect x="228" y="20.5" width="3" height="43.0" rx="1.5" fill="#3d4650"/><rect x="234" y="19.0" width="3" height="45.9" rx="1.5" fill="#d7ff3f"/><rect x="240" y="23.2" width="3" height="37.6" rx="1.5" fill="#d7ff3f"/><rect x="246" y="27.4" width="3" height="29.2" rx="1.5" fill="#d7ff3f"/><rect x="252" y="21.2" width="3" height="41.6" rx="1.5" fill="#d7ff3f"/><rect x="258" y="19.0" width="3" height="46.0" rx="1.5" fill="#d7ff3f"/><rect x="264" y="22.2" width="3" height="39.6" rx="1.5" fill="#d7ff3f"/><rect x="270" y="15.5" width="3" height="53.1" rx="1.5" fill="#d7ff3f"/><rect x="276" y="14.5" width="3" height="55.0" rx="1.5" fill="#d7ff3f"/><rect x="282" y="7.6" width="3" height="68.7" rx="1.5" fill="#d7ff3f"/><rect x="288" y="9.6" width="3" height="64.9" rx="1.5" fill="#d7ff3f"/><rect x="294" y="17.1" width="3" height="49.7" rx="1.5" fill="#d7ff3f"/><rect x="300" y="6.9" width="3" height="70.2" rx="1.5" fill="#d7ff3f"/><rect x="306" y="21.9" width="3" height="40.3" rx="1.5" fill="#d7ff3f"/><rect x="312" y="19.3" width="3" height="45.3" rx="1.5" fill="#d7ff3f"/><rect x="318" y="17.5" width="3" height="48.9" rx="1.5" fill="#d7ff3f"/><rect x="324" y="27.3" width="3" height="29.5" rx="1.5" fill="#d7ff3f"/><rect x="330" y="26.6" width="3" height="30.9" rx="1.5" fill="#d7ff3f"/><rect x="336" y="28.8" width="3" height="26.3" rx="1.5" fill="#3d4650"/><rect x="342" y="19.5" width="3" height="45.1" rx="1.5" fill="#3d4650"/><rect x="348" y="15.7" width="3" height="52.5" rx="1.5" fill="#3d4650"/><rect x="354" y="16.4" width="3" height="51.2" rx="1.5" fill="#3d4650"/><rect x="360" y="10.6" width="3" height="62.8" rx="1.5" fill="#3d4650"/><rect x="366" y="18.4" width="3" height="47.1" rx="1.5" fill="#3d4650"/><rect x="372" y="12.6" width="3" height="58.9" rx="1.5" fill="#3d4650"/><rect x="378" y="14.8" width="3" height="54.4" rx="1.5" fill="#3d4650"/><rect x="384" y="16.3" width="3" height="51.4" rx="1.5" fill="#3d4650"/><rect x="390" y="19.8" width="3" height="44.5" rx="1.5" fill="#3d4650"/><rect x="396" y="17.3" width="3" height="49.4" rx="1.5" fill="#3d4650"/><rect x="402" y="19.2" width="3" height="45.7" rx="1.5" fill="#3d4650"/><rect x="408" y="26.8" width="3" height="30.5" rx="1.5" fill="#3d4650"/><rect x="414" y="27.0" width="3" height="30.0" rx="1.5" fill="#3d4650"/><rect x="420" y="30.2" width="3" height="23.6" rx="1.5" fill="#3d4650"/><rect x="426" y="22.2" width="3" height="39.7" rx="1.5" fill="#3d4650"/><rect x="432" y="21.0" width="3" height="41.9" rx="1.5" fill="#3d4650"/><rect x="438" y="15.7" width="3" height="52.6" rx="1.5" fill="#3d4650"/><rect x="444" y="17.0" width="3" height="50.0" rx="1.5" fill="#3d4650"/><rect x="450" y="23.5" width="3" height="37.0" rx="1.5" fill="#3d4650"/><rect x="456" y="22.6" width="3" height="38.7" rx="1.5" fill="#3d4650"/><rect x="462" y="20.2" width="3" height="43.5" rx="1.5" fill="#3d4650"/><rect x="468" y="28.7" width="3" height="26.7" rx="1.5" fill="#3d4650"/><rect x="474" y="25.6" width="3" height="32.7" rx="1.5" fill="#3d4650"/><rect x="480" y="30.1" width="3" height="23.8" rx="1.5" fill="#3d4650"/><rect x="486" y="32.2" width="3" height="19.7" rx="1.5" fill="#3d4650"/><rect x="492" y="34.2" width="3" height="15.6" rx="1.5" fill="#3d4650"/><rect x="498" y="30.7" width="3" height="22.6" rx="1.5" fill="#3d4650"/><rect x="504" y="33.4" width="3" height="17.2" rx="1.5" fill="#3d4650"/><rect x="510" y="31.9" width="3" height="20.1" rx="1.5" fill="#3d4650"/><rect x="516" y="30.5" width="3" height="23.1" rx="1.5" fill="#3d4650"/><rect x="522" y="26.9" width="3" height="30.3" rx="1.5" fill="#3d4650"/><rect x="528" y="32.8" width="3" height="18.4" rx="1.5" fill="#3d4650"/><rect x="534" y="30.8" width="3" height="22.3" rx="1.5" fill="#3d4650"/><rect x="540" y="31.3" width="3" height="21.4" rx="1.5" fill="#3d4650"/><rect x="546" y="31.1" width="3" height="21.9" rx="1.5" fill="#3d4650"/><rect x="552" y="34.1" width="3" height="15.7" rx="1.5" fill="#3d4650"/></svg>
+          <span class="scan"></span>
+        </div>
+        <ul class="spec-rows">
+          <li><span>88.7 s · 111 reference words</span><b>input</b></li>
+          <li><span>WER · small model</span><b class="accent">36.1%</b></li>
+          <li><span>real-time factor · 1 vCPU</span><b>0.25</b></li>
+          <li><span>automated tests</span><b>65 passed</b></li>
+        </ul>
+      </aside>
+    </div>
 
-    <article class="project">
-      <div class="project-head">
-        <h3>Arabic TTS Evaluation</h3>
-        <p class="meta mono">2026 · Python, faster-whisper, WER / CER</p>
-      </div>
-      <p>
-        Twenty Egyptian Arabic sentences, synthesised by each text-to-speech option, transcribed back
-        with an Egyptian-tuned Whisper, normalised for spelling, and scored with word and character
-        error rates. It answers a practical question: which Arabic voice is easiest for a machine to
-        understand, which is not the same as which sounds best to a person.
-      </p>
-      <p class="numbers">
-        <span class="mono">Piper ar_JO</span> 12.9% WER · 3.3% CER
-        <span class="mono">Edge ar-EG</span> 26.3% WER · 8.1% CER
-      </p>
-      <p class="note">
-        Twenty sentences scored by a small judge is a signal, not a benchmark, and the write-up says so
-        before it shows a number.
-      </p>
-      <p class="project-links">
-        <a href="tts-eval.html">How it works and what the numbers mean</a>
-        <span class="sep">·</span>
-        <span class="mono muted">code not public yet</span>
-      </p>
-    </article>
-  </section>
-
-  <section id="more">
-    <h2 class="label"><span class="num">02</span> More work</h2>
-    <ul class="compact">
-      <li>
-        <a href="https://github.com/abo7adeed/Omerta.ai">Omerta.ai</a>
-        <span>Agentic financial-crime investigation platform: LangGraph sub-agents resolving cases against a double-entry banking ledger.</span>
-      </li>
-      <li>
-        <a href="https://github.com/abo7adeed/The-Relay">The Relay</a>
-        <span>Safety-first RAG research assistant that verifies draft answers against retrieved evidence and refuses when evidence is missing. 109 automated tests.</span>
-      </li>
-      <li>
-        <a href="https://github.com/abo7adeed/Driver-Monitoring-System">Driver Monitoring System</a>
-        <span>Valeo-sponsored graduation project: CNN eye-state detection and head-direction tracking, ported to C++ and deployed on a Raspberry Pi 4.</span>
-      </li>
-      <li>
-        <a href="https://github.com/abo7adeed/AI-ERP-Sales-Agent">AI-ERP Sales Agent</a>
-        <span>Telegram sales bot with RAG over a product catalogue and a live Odoo 17 connection for stock checks and quotations.</span>
-      </li>
-      <li>
-        <a href="https://github.com/abo7adeed/taxi-pipeline-lab">Taxi Pipeline Lab</a>
-        <span>Incremental ELT over 5.97M NYC taxi trips in DuckDB: reruns change nothing, a corrected re-delivery updates rows in place.</span>
-      </li>
-      <li>
-        <a href="https://github.com/abo7adeed/energy-forecasting">Energy Forecasting</a>
-        <span>LightGBM day-ahead solar, wind and load forecasts on German open grid data, with rolling-origin backtests against the naive baselines.</span>
-      </li>
-      <li>
-        <a href="https://github.com/abo7adeed/MULTI-AGENT-CODING-TASK-SYSTEM">Multi-Agent Coding Task System</a>
-        <span>Builds a dependency graph of tasks, runs coding agents in isolated git worktrees, and merges only after the real test suite passes.</span>
-      </li>
+    <ul class="stats reveal">
+      <li><b>36.1%</b><span>WER · small model</span></li>
+      <li><b>0.798</b><span>recall@1 · retrieval</span></li>
+      <li><b>5.97M</b><span>rows · DuckDB ELT</span></li>
+      <li><b>15 s</b><span>17 s clip · subtitled</span></li>
     </ul>
   </section>
 
-  <section id="experience">
-    <h2 class="label"><span class="num">03</span> Experience</h2>
-
-    <div class="job">
-      <div class="job-head">
-        <h3>AI Engineer Intern, Fixed Misr (FEDIS)</h3>
-        <p class="meta mono">10/2026 – 12/2026 · Egypt</p>
-      </div>
-      <p>Built Omerta.ai into a working financial-crime investigation platform: LangGraph agent workflows, RAG and MCP tools, FastAPI services over PostgreSQL and Neo4j, and an LLM-as-judge evaluation harness for the investigation reports.</p>
+  <!-- ============ work ============ -->
+  <section id="work" class="section wrap">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>Selected work</h2>
+      <span class="aside">four projects, all public</span>
     </div>
 
-    <div class="job">
-      <div class="job-head">
-        <h3>Agentic AI Intern, National Telecommunication Institute (NTI)</h3>
-        <p class="meta mono">07/2026 – 10/2026 · Egypt</p>
+    <!-- project 01 -->
+    <article class="proj reveal">
+      <div class="proj-top">
+        <span class="proj-idx">01</span>
+        <h3>Arabic Call Intelligence Platform</h3>
+        <a class="proj-repo" href="https://github.com/abo7adeed/arabic-call-intelligence">repo ↗</a>
       </div>
-      <p>Built autonomous agents with LangChain and LangGraph, workflow automations with n8n, and RAG applications over vector databases, with guardrails against prompt injection.</p>
+      <p class="proj-stack">Python · faster-whisper · FastAPI · Streamlit</p>
+
+      <div class="proj-grid">
+        <div class="proj-copy">
+          <p>
+            Egyptian Arabic call recordings go in; a timestamped transcript, speaker-aware analytics
+            and a structured report come out. Audio is decoded to 16 kHz mono, cut with voice activity
+            detection, transcribed with faster-whisper, then scored for sentiment, intent, topics,
+            complaint signals, agent behaviour and compliance flags.
+          </p>
+          <p>
+            Measured facts and model interpretations are kept in two separate blocks, so a report
+            never presents a guess as a measurement.
+          </p>
+
+          <dl class="metrics">
+            <div><dt>WER · small</dt><dd>36.1%<small>base 51.9% · tiny 69.4%</small></dd></div>
+            <div><dt>real-time factor</dt><dd>0.25<small>1 vCPU, int8</small></dd></div>
+            <div><dt>tests</dt><dd>65<small>passing</small></dd></div>
+          </dl>
+
+          <p class="proj-note">
+            Measured on an 88.7 s synthetic Egyptian Arabic call. Speaker diarization is written
+            against pyannote.audio but has not been run without a Hugging Face token, so speaker
+            fields stay <code class="mono">null</code> instead of being invented.
+          </p>
+
+          <div class="proj-links">
+            <a href="https://github.com/abo7adeed/arabic-call-intelligence">Read the repository <span class="arrow">→</span></a>
+            <span class="muted">65 tests · CPU-first</span>
+          </div>
+        </div>
+
+        <figure class="visual">
+          <svg viewBox="0 0 380 354" role="img" aria-labelledby="d1t">
+            <title id="d1t">Call pipeline: audio in, voice activity detection, faster-whisper ASR, Arabic NLP, facts and interpretations, FastAPI and dashboard.</title>
+            <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3a424d"/></marker></defs>
+
+            <rect x="0" y="0" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <text x="13" y="24" class="lbl" fill="#f3f5f7" font-size="13">input · call recording</text>
+            <text x="13" y="42" class="lbl" fill="#8b939f" font-size="10.5">WAV · MP3 · M4A · FLAC</text>
+            <line x1="190" y1="58" x2="190" y2="72" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+            <rect x="0" y="74" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <text x="13" y="98" class="lbl" fill="#f3f5f7" font-size="13">decode + voice activity detection</text>
+            <text x="13" y="116" class="lbl" fill="#8b939f" font-size="10.5">16 kHz mono · energy VAD, numpy only</text>
+            <line x1="190" y1="132" x2="190" y2="146" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+            <rect x="0" y="148" width="380" height="58" rx="7" fill="#11170f" stroke="#d7ff3f" stroke-opacity=".55"/>
+            <text x="13" y="172" class="lbl" fill="#f3f5f7" font-size="13">ASR · faster-whisper</text>
+            <text x="13" y="190" class="lbl" fill="#8b939f" font-size="10.5">timestamped · small · int8</text>
+            <text x="367" y="172" class="lbl" fill="#d7ff3f" font-size="11" text-anchor="end">36.1% WER</text>
+            <text x="367" y="190" class="lbl" fill="#9fbf2a" font-size="10" text-anchor="end">0.25 RTF</text>
+            <line x1="190" y1="206" x2="190" y2="220" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+            <rect x="0" y="222" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <text x="13" y="246" class="lbl" fill="#f3f5f7" font-size="13">Arabic NLP</text>
+            <text x="13" y="264" class="lbl" fill="#8b939f" font-size="10.5">sentiment · intent · topics · compliance</text>
+            <line x1="190" y1="280" x2="190" y2="294" stroke="#3a424d" stroke-width="1.2" marker-end="url(#ar1)"/>
+
+            <rect x="0" y="296" width="380" height="58" rx="7" fill="#0f1318" stroke="#232932"/>
+            <text x="13" y="320" class="lbl" fill="#f3f5f7" font-size="13">facts ⊕ interpretations</text>
+            <text x="13" y="338" class="lbl" fill="#8b939f" font-size="10.5">FastAPI jobs → Streamlit dashboard</text>
+          </svg>
+          <figcaption>
+            Pipeline as built. Not run in this build: diarization (needs pyannote + a HF token),
+            the optional LLM summary layer (no API key), and the Docker image.
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- project 02 -->
+    <article class="proj reveal">
+      <div class="proj-top">
+        <span class="proj-idx">02</span>
+        <h3>Arabic Retrieval Lab</h3>
+        <a class="proj-repo" href="https://github.com/abo7adeed/arabic-retrieval-lab">repo ↗</a>
+      </div>
+      <p class="proj-stack">Python · BM25 · ArQuAD · bootstrap tests</p>
+
+      <div class="proj-grid">
+        <div class="proj-copy">
+          <p>
+            What is Arabic text normalisation actually worth? A BM25 retrieval harness over 1,596
+            ArQuAD questions, with every normalisation rule behind its own switch so its contribution
+            is measured instead of assumed. Runs offline in about seven seconds, no model, no API key.
+          </p>
+          <p>
+            The full pass plus a light stemmer lifts recall@1 from 0.731 to 0.798. Normalising the
+            queries but not the index drops it to 0.675, worse than doing nothing, which is the kind
+            of silent degradation no log would show.
+          </p>
+
+          <dl class="metrics">
+            <div><dt>recall@1</dt><dd>0.798<small>raw baseline 0.731</small></dd></div>
+            <div><dt>questions</dt><dd>1,596<small>399 passages</small></dd></div>
+            <div><dt>tests</dt><dd>32<small>all offline</small></dd></div>
+          </dl>
+
+          <p class="proj-note">
+            Paired bootstrap against the raw baseline: +0.067 for the stemmer, −0.056 for
+            query-only normalisation, all p &lt; 0.001. Modern Standard Arabic only; no dialect data.
+          </p>
+
+          <div class="proj-links">
+            <a href="https://github.com/abo7adeed/arabic-retrieval-lab">Read the repository <span class="arrow">→</span></a>
+            <span class="muted">results/metrics.json in repo</span>
+          </div>
+        </div>
+
+        <figure class="visual">
+          <svg viewBox="0 0 380 280" role="img" aria-labelledby="d2t">
+            <title id="d2t">Bar chart of recall at 1 for seven normalisation configurations: raw text 0.731, plus diacritics 0.753, plus orthographic 0.762, plus stopwords 0.761, plus light stemmer 0.798, plus ta marbuta 0.760, queries only 0.675.</title>
+            <text x="0" y="10" class="lbl" fill="#646c77" font-size="9.5">recall@1 · ArQuAD · 1,596 questions</text>
+
+            <g stroke="#1c2027" stroke-width="1">
+              <line x1="124" y1="20" x2="124" y2="238"/>
+              <line x1="174" y1="20" x2="174" y2="238"/>
+              <line x1="223" y1="20" x2="223" y2="238"/>
+              <line x1="273" y1="20" x2="273" y2="238"/>
+              <line x1="322" y1="20" x2="322" y2="238"/>
+            </g>
+            <g class="lbl" fill="#646c77" font-size="9" text-anchor="middle">
+              <text x="174" y="254">0.65</text>
+              <text x="223" y="254">0.70</text>
+              <text x="273" y="254">0.75</text>
+              <text x="322" y="254">0.80</text>
+            </g>
+
+            <g class="lbl" font-size="10" fill="#8b939f" text-anchor="end">
+              <text x="116" y="39">raw text</text>
+              <text x="116" y="71">+ diacritics</text>
+              <text x="116" y="103">+ orthographic</text>
+              <text x="116" y="135">+ stopwords</text>
+              <text x="116" y="167">+ light stemmer</text>
+              <text x="116" y="199">+ ta marbuta</text>
+              <text x="116" y="231">queries only</text>
+            </g>
+
+            <g>
+              <rect x="124" y="28" width="130" height="15" rx="3" fill="#333a44"/>
+              <rect x="124" y="60" width="152" height="15" rx="3" fill="#242a32"/>
+              <rect x="124" y="92" width="161" height="15" rx="3" fill="#242a32"/>
+              <rect x="124" y="124" width="160" height="15" rx="3" fill="#242a32"/>
+              <rect x="124" y="156" width="196" height="15" rx="3" fill="#d7ff3f"/>
+              <rect x="124" y="188" width="159" height="15" rx="3" fill="#242a32"/>
+              <rect x="124" y="220" width="74" height="15" rx="3" fill="#ff6b6b" fill-opacity=".8"/>
+            </g>
+
+            <g class="lbl" font-size="10" fill="#b8bfc9">
+              <text x="260" y="39">0.731</text>
+              <text x="282" y="71">0.753</text>
+              <text x="291" y="103">0.762</text>
+              <text x="290" y="135">0.761</text>
+              <text x="326" y="167" fill="#d7ff3f">0.798</text>
+              <text x="289" y="199">0.760</text>
+              <text x="204" y="231" fill="#ff6b6b">0.675</text>
+            </g>
+          </svg>
+          <figcaption>
+            recall@1 per configuration, from the repo's results/metrics.json. The stemmer row is the
+            only one that clears noise; the stoplist and ta marbuta rows sit inside it.
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- project 03 -->
+    <article class="proj reveal">
+      <div class="proj-top">
+        <span class="proj-idx">03</span>
+        <h3>Arabic Subtitle Pipeline</h3>
+        <a class="proj-repo" href="https://github.com/abo7adeed/arabic-subtitles">repo ↗</a>
+      </div>
+      <p class="proj-stack">Python · faster-whisper · FFmpeg · MIT</p>
+
+      <div class="proj-grid">
+        <div class="proj-copy">
+          <p>
+            A video with Arabic speech in, a synced subtitle file out, subtitles burned into the
+            picture. Whisper segments are re-split into readable lines and an optional English file
+            keeps the Arabic timings, so both stay in sync to the same second.
+          </p>
+          <p>
+            Built for a laptop: CPU only, no GPU, and a plain Windows setup guide in Arabic for the
+            person who has to run it on their own machine.
+          </p>
+
+          <dl class="metrics">
+            <div><dt>end to end</dt><dd>~15 s<small>17.2 s clip, CPU</small></dd></div>
+            <div><dt>lines</dt><dd>4<small>4 spoken sentences</small></dd></div>
+            <div><dt>licence</dt><dd>MIT<small>code and guides</small></dd></div>
+          </dl>
+
+          <p class="proj-note">
+            The demo clip is synthetic speech, stated plainly in the repo because it matters: a real
+            studio recording will be harder. On a separate 16.9 s recording of human speech the small
+            model transcribed it word for word in about 8 s.
+          </p>
+
+          <div class="proj-links">
+            <a href="https://github.com/abo7adeed/arabic-subtitles">Read the repository <span class="arrow">→</span></a>
+            <span class="muted">test_run/ has the real run</span>
+          </div>
+        </div>
+
+        <figure class="visual">
+          <svg viewBox="0 0 380 268" role="img" aria-labelledby="d3t">
+            <title id="d3t">A video frame with a burned Arabic subtitle line, and the three line-length limits used when splitting segments.</title>
+            <rect x="0" y="0" width="380" height="186" rx="8" fill="#000" stroke="#232932"/>
+            <g stroke="#141920" stroke-width="1">
+              <line x1="1" y1="62" x2="379" y2="62"/>
+              <line x1="1" y1="124" x2="379" y2="124"/>
+              <line x1="127" y1="1" x2="127" y2="185"/>
+              <line x1="253" y1="1" x2="253" y2="185"/>
+            </g>
+            <text x="10" y="16" class="lbl" fill="#3f4753" font-size="8.5">1280 × 720 · subtitle burned in</text>
+            <text x="190" y="150" text-anchor="middle" direction="rtl" lang="ar"
+                  font-size="19" fill="#ffffff" stroke="#000000" stroke-width="4" paint-order="stroke"
+                  font-family="'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif">نعمل اليوم على الحلقة الأولى</text>
+
+            <g class="lbl" font-size="9.5">
+              <rect x="0" y="198" width="78" height="24" rx="12" fill="#12161c" stroke="#2b313a"/>
+              <text x="39" y="214" fill="#b8bfc9" text-anchor="middle">≤ 42 chars</text>
+              <rect x="86" y="198" width="72" height="24" rx="12" fill="#12161c" stroke="#2b313a"/>
+              <text x="122" y="214" fill="#b8bfc9" text-anchor="middle">≤ 9 words</text>
+              <rect x="166" y="198" width="56" height="24" rx="12" fill="#12161c" stroke="#2b313a"/>
+              <text x="194" y="214" fill="#b8bfc9" text-anchor="middle">≤ 7 s</text>
+            </g>
+
+            <text x="0" y="246" class="lbl" fill="#646c77" font-size="9.5">ffmpeg → whisper small → split → ar.srt + en.srt → burn</text>
+            <text x="0" y="262" class="lbl" fill="#d7ff3f" font-size="9.5">17.2 s clip → 4 lines + burn, ~15 s on CPU</text>
+          </svg>
+          <figcaption>
+            Frame from the repo's own test run, rebuilt as vector: the Arabic line above is the
+            second of the four lines the pipeline produced.
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- project 04 -->
+    <article class="proj reveal">
+      <div class="proj-top">
+        <span class="proj-idx">04</span>
+        <h3>Arabic TTS Evaluation</h3>
+        <a class="proj-repo" href="tts-eval.html">case study ↗</a>
+      </div>
+      <p class="proj-stack">Python · faster-whisper · WER / CER</p>
+
+      <div class="proj-grid">
+        <div class="proj-copy">
+          <p>
+            Twenty Egyptian Arabic sentences go out through each text-to-speech voice, come back
+            through an Egyptian-tuned Whisper, and get scored on word and character error rates.
+            It answers which voice a machine can read, which is not the same as which one sounds good.
+          </p>
+          <p>
+            A round-trip test rewards clarity of articulation, so the write-up says what the numbers
+            measure, what they do not, and why licences decide more than a two-point WER gap.
+          </p>
+
+          <dl class="metrics">
+            <div><dt>Piper ar_JO</dt><dd>12.9%<small>WER · 3.3% CER</small></dd></div>
+            <div><dt>Edge ar-EG</dt><dd>26.3%<small>WER · 8.1% CER</small></dd></div>
+            <div><dt>sentences</dt><dd>20<small>a signal, not a benchmark</small></dd></div>
+          </dl>
+
+          <p class="proj-note">
+            The judge is a Whisper model with its own error rate on Egyptian Arabic, so every figure is
+            inflated by the judge's mistakes, and a different judge moves all of them.
+          </p>
+
+          <div class="proj-links">
+            <a href="tts-eval.html">How it works and what the numbers mean <span class="arrow">→</span></a>
+            <span class="muted">code not public yet</span>
+          </div>
+        </div>
+
+        <figure class="visual">
+          <svg viewBox="0 0 380 180" role="img" aria-labelledby="d4t">
+            <title id="d4t">Word and character error rates for two Arabic text-to-speech voices: Piper 12.9 percent WER and 3.3 percent CER, Edge 26.3 percent WER and 8.1 percent CER.</title>
+            <g class="lbl" font-size="8.5" fill="#8b939f">
+              <rect x="0" y="2" width="8" height="8" rx="2" fill="#d7ff3f"/>
+              <text x="13" y="9.5">WER</text>
+              <rect x="48" y="2" width="8" height="8" rx="2" fill="#6b7480"/>
+              <text x="61" y="9.5">CER</text>
+              <text x="102" y="9.5" fill="#3a424d">0 – 30 %</text>
+            </g>
+
+            <g stroke="#1c2027" stroke-width="1">
+              <line x1="102" y1="18" x2="102" y2="150"/>
+              <line x1="191" y1="18" x2="191" y2="150"/>
+              <line x1="279" y1="18" x2="279" y2="150"/>
+              <line x1="368" y1="18" x2="368" y2="150"/>
+            </g>
+
+            <text x="96" y="34" class="lbl" font-size="10.5" fill="#f3f5f7" text-anchor="end">Piper ar_JO</text>
+            <text x="96" y="46" class="lbl" font-size="8.5" fill="#646c77" text-anchor="end">Jordanian</text>
+            <rect x="102" y="26" width="114" height="13" rx="3" fill="#d7ff3f"/>
+            <text x="221" y="36.5" class="lbl" font-size="9.5" fill="#f3f5f7">12.9%</text>
+            <rect x="102" y="44" width="29" height="13" rx="3" fill="#6b7480"/>
+            <text x="136" y="54.5" class="lbl" font-size="9.5" fill="#b8bfc9">3.3%</text>
+
+            <text x="96" y="104" class="lbl" font-size="10.5" fill="#f3f5f7" text-anchor="end">Edge ar-EG</text>
+            <text x="96" y="116" class="lbl" font-size="8.5" fill="#646c77" text-anchor="end">Egyptian</text>
+            <rect x="102" y="96" width="233" height="13" rx="3" fill="#d7ff3f" fill-opacity=".55"/>
+            <text x="340" y="106.5" class="lbl" font-size="9.5" fill="#f3f5f7">26.3%</text>
+            <rect x="102" y="114" width="72" height="13" rx="3" fill="#6b7480"/>
+            <text x="179" y="124.5" class="lbl" font-size="9.5" fill="#b8bfc9">8.1%</text>
+
+            <g class="lbl" font-size="9" fill="#646c77" text-anchor="middle">
+              <text x="102" y="166">0</text>
+              <text x="191" y="166">10</text>
+              <text x="279" y="166">20</text>
+              <text x="368" y="166">30</text>
+            </g>
+          </svg>
+          <figcaption>
+            Corpus WER and CER over 20 sentences, transcribed back on one CPU core. Lower is easier
+            for a machine to read, not nicer to listen to.
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ more work ============ -->
+  <section id="more" class="section wrap">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>More work</h2>
+      <span class="aside">all public on GitHub</span>
     </div>
 
-    <div class="job">
-      <div class="job-head">
-        <h3>AI &amp; Software Engineer, Top Businesses</h3>
-        <p class="meta mono">03/2026 – 06/2026 · Egypt</p>
-      </div>
-      <p>Built a bilingual Arabic and English sales assistant (Python, FastAPI, LLMs) with a RAG pipeline over real product data, wired into Odoo ERP over XML-RPC for stock lookups, customer records and quotations.</p>
+    <ul class="more reveal">
+      <li><a href="https://github.com/abo7adeed/Omerta.ai">
+        <span class="idx">01</span>
+        <span class="name">Omerta.ai</span>
+        <span class="desc">Agentic financial-crime investigation platform: LangGraph sub-agents resolving cases against a double-entry banking ledger.</span>
+      </a></li>
+      <li><a href="https://github.com/abo7adeed/The-Relay">
+        <span class="idx">02</span>
+        <span class="name">The Relay</span>
+        <span class="desc">Safety-first RAG research assistant that checks draft answers against retrieved evidence and refuses when evidence is missing. 109 tests.</span>
+      </a></li>
+      <li><a href="https://github.com/abo7adeed/Driver-Monitoring-System">
+        <span class="idx">03</span>
+        <span class="name">Driver Monitoring System</span>
+        <span class="desc">Valeo-sponsored graduation project: CNN eye-state detection and head-direction tracking, ported to C++ and deployed on a Raspberry Pi 4.</span>
+      </a></li>
+      <li><a href="https://github.com/abo7adeed/AI-ERP-Sales-Agent">
+        <span class="idx">04</span>
+        <span class="name">AI-ERP Sales Agent</span>
+        <span class="desc">Telegram sales bot with RAG over a product catalogue and a live Odoo 17 connection for stock checks and quotations.</span>
+      </a></li>
+      <li><a href="https://github.com/abo7adeed/taxi-pipeline-lab">
+        <span class="idx">05</span>
+        <span class="name">Taxi Pipeline Lab</span>
+        <span class="desc">Incremental ELT over 5.97M NYC taxi trips in DuckDB: reruns change nothing, a corrected re-delivery updates rows in place.</span>
+      </a></li>
+      <li><a href="https://github.com/abo7adeed/energy-forecasting">
+        <span class="idx">06</span>
+        <span class="name">Energy Forecasting</span>
+        <span class="desc">LightGBM day-ahead solar, wind and load forecasts on German open grid data, with rolling-origin backtests against naive baselines.</span>
+      </a></li>
+      <li><a href="https://github.com/abo7adeed/MULTI-AGENT-CODING-TASK-SYSTEM">
+        <span class="idx">07</span>
+        <span class="name">Multi-Agent Coding Task System</span>
+        <span class="desc">Builds a dependency graph of tasks, runs coding agents in isolated git worktrees, and merges only after the real test suite passes.</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <!-- ============ experience ============ -->
+  <section id="experience" class="section wrap">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>Experience</h2>
+      <span class="aside">2023 – 2026</span>
     </div>
 
-    <div class="job">
-      <div class="job-head">
-        <h3>Mentorship Program Participant, Valeo</h3>
-        <p class="meta mono">07/2023 – 08/2024</p>
-      </div>
-      <p>Graduation project sponsored by Valeo: a driver monitoring system in computer vision and deep learning, from CNN training to a real-time pipeline on a Raspberry Pi 4 with an in-car alerting interface.</p>
+    <div class="jobs reveal">
+      <article class="job">
+        <div class="job-when">10/2026 – 12/2026</div>
+        <div>
+          <h3>AI Engineer Intern<span class="org">Fixed Misr (FEDIS) · Egypt</span></h3>
+          <p>Built Omerta.ai into a working financial-crime investigation platform: LangGraph agent workflows, RAG and MCP tools, FastAPI services over PostgreSQL and Neo4j, and an LLM-as-judge harness for the investigation reports.</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-when">07/2026 – 10/2026</div>
+        <div>
+          <h3>Agentic AI Intern<span class="org">National Telecommunication Institute (NTI) · Egypt</span></h3>
+          <p>Autonomous agents with LangChain and LangGraph, workflow automation with n8n, and RAG applications over vector databases, with guardrails against prompt injection.</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-when">03/2026 – 06/2026</div>
+        <div>
+          <h3>AI &amp; Software Engineer<span class="org">Top Businesses · Egypt</span></h3>
+          <p>Bilingual Arabic and English sales assistant (Python, FastAPI, LLMs) with a RAG pipeline over real product data, wired into Odoo ERP over XML-RPC for stock lookups, customer records and quotations.</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-when">07/2023 – 08/2024</div>
+        <div>
+          <h3>Mentorship Program Participant<span class="org">Valeo · graduation project sponsor</span></h3>
+          <p>Driver monitoring system in computer vision and deep learning, from CNN training to a real-time pipeline on a Raspberry Pi 4 with an in-car alerting interface.</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="education">
-    <h2 class="label"><span class="num">04</span> Education and tools</h2>
+  <!-- ============ education / skills ============ -->
+  <section id="education" class="section wrap">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>Education and tools</h2>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="edu">
+        <h3>B.Sc. Artificial Intelligence</h3>
+        <p>Faculty of Computers and Artificial Intelligence, Benha University · 2020 – 2024</p>
+        <p class="mono" style="font-size:11px;color:#646c77;margin-top:14px">English · B2 · Arabic · native</p>
+      </div>
+
+      <dl class="skills">
+        <div><dt>Speech &amp; Arabic NLP</dt><dd>faster-whisper, voice activity detection, Arabic text normalisation, WER and CER evaluation, pyannote diarization interface</dd></div>
+        <div><dt>LLM systems</dt><dd>LangGraph, LangChain, RAG, MCP, tool calling, LLM-as-judge evaluation, prompt-injection guardrails</dd></div>
+        <div><dt>Backend</dt><dd>Python, FastAPI, Pydantic, Streamlit, PostgreSQL, SQLite, Docker, REST APIs</dd></div>
+        <div><dt>Data &amp; tooling</dt><dd>SQL, DuckDB, pandas, Power BI, Git, GitHub Actions, FFmpeg, Linux</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ contact ============ -->
+  <section id="contact" class="contact wrap">
+    <h2>Building something with Arabic audio?</h2>
     <p>
-      B.Sc., Faculty of Computers and Artificial Intelligence, Benha University, Artificial Intelligence
-      major, 2020 – 2024.
+      I am open to AI engineering roles and Arabic speech or NLP work. The fastest way to reach me is
+      email, and the CV is one click away.
     </p>
-    <dl class="skills">
-      <dt>Speech and Arabic NLP</dt>
-      <dd>faster-whisper, voice activity detection, Arabic text normalisation, WER and CER evaluation, pyannote diarization interface</dd>
-      <dt>LLM systems</dt>
-      <dd>LangGraph, LangChain, RAG, MCP, tool calling, LLM-as-judge evaluation, prompt-injection guardrails</dd>
-      <dt>Backend</dt>
-      <dd>Python, FastAPI, Pydantic, Streamlit, PostgreSQL, SQLite, Docker, REST APIs</dd>
-      <dt>Data and tools</dt>
-      <dd>SQL, DuckDB, pandas, Power BI, Git, GitHub Actions, FFmpeg, Linux</dd>
-    </dl>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:ahmedabohadeed58@gmail.com">
+        ahmedabohadeed58@gmail.com
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="cv/Ahmed-Abohadeed-CV.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        Download CV
+      </a>
+    </div>
   </section>
-
-  <section id="contact">
-    <h2 class="label"><span class="num">05</span> Contact</h2>
-    <p>
-      Open to AI engineering roles and Arabic speech or NLP work. The fastest way to reach me is email.
-    </p>
-    <p class="links">
-      <a href="mailto:ahmedabohadeed58@gmail.com">ahmedabohadeed58@gmail.com</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/abo7adeed">github.com/abo7adeed</a>
-      <span class="sep">·</span>
-      <a href="https://linkedin.com/in/abo7adeed">linkedin.com/in/abo7adeed</a>
-    </p>
-  </section>
-
 </main>
 
-<footer class="wrap">
-  <p class="mono">Cairo, Egypt · last updated December 2026</p>
+<footer class="site-foot wrap">
+  <span>Cairo, Egypt · updated December 2026</span>
+  <span>
+    <a href="https://github.com/abo7adeed">GitHub</a> ·
+    <a href="https://linkedin.com/in/abo7adeed">LinkedIn</a> ·
+    <a href="mailto:ahmedabohadeed58@gmail.com">Email</a>
+  </span>
 </footer>
 
+<script>
+  document.documentElement.classList.remove('no-js');
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el, i) {
+      el.style.setProperty('--d', Math.min(i * 60, 180) + 'ms');
+      io.observe(el);
+    });
+    setTimeout(function () {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+    }, 8000);
+  })();
+</script>
 </body>
 </html>
