@@ -883,6 +883,127 @@ svg { max-width: 100%; }
 
 .skills dd { margin: 0; font-size: 14px; color: var(--body); }
 
+/* ---------- certifications ---------- */
+
+.certs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.cert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .cert {
+    grid-template-columns: 148px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 6px 24px;
+    padding: 15px 2px;
+  }
+}
+
+.cert-when {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: var(--dim-2);
+}
+
+.cert-body { min-width: 0; }
+
+.cert h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0;
+}
+
+.cert-org {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: .03em;
+  line-height: 1.5;
+  color: var(--dim-2);
+  margin: 5px 0 0;
+}
+
+.cert-note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--dim);
+  margin: 6px 0 0;
+  max-width: 54ch;
+}
+
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-self: start;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 1px;
+  transition: color .18s ease, border-color .18s ease;
+}
+
+.cert-link .arrow { transition: transform .18s ease; }
+.cert-link:hover { color: var(--accent); border-color: var(--accent); }
+.cert-link:hover .arrow { transform: translate(2px, -2px); }
+
+@media (min-width: 760px) {
+  .cert-link { justify-self: end; }
+}
+
+/* the strongest one: NTI / MCIT Agentic AI Developer */
+.cert.is-lead {
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  background: linear-gradient(90deg, rgba(215, 255, 63, .055), rgba(215, 255, 63, 0) 62%);
+}
+
+@media (min-width: 760px) {
+  .cert.is-lead { padding-left: 18px; }
+}
+
+.cert.is-lead h3 { font-size: 17.5px; }
+.cert.is-lead .cert-org { color: var(--accent-dim); }
+
+.cert-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+@media (min-width: 760px) {
+  .cert-facts { margin-top: 0; justify-self: end; }
+}
+
+.cert-facts span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent-dim);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
 /* ---------- contact ---------- */
 
 .contact {
