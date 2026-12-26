@@ -42,7 +42,7 @@
   onScroll();
 
   /* ---------- staggered children of a revealed block ---------- */
-  var groups = [].slice.call(document.querySelectorAll('.stats, .more, .jobs, .proj-grid, .metrics, .two-col'));
+  var groups = [].slice.call(document.querySelectorAll('.stats, .more, .jobs, .proj-grid, .metrics, .two-col, .certs'));
   groups.forEach(function (g) {
     g.classList.add('stagger');
     [].slice.call(g.children).forEach(function (ch, i) {
